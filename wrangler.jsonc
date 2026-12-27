@@ -1,8 +1,8 @@
 {
-  "name": "inesh-dev",
+  "compatibility_date": "2026-12-27",
   "assets": {
-    "not_found_handling": "404-page",
-    "directory": "./site"
+    "directory": "./site",
+    "not_found_handling": "404-page"
   },
-  "compatibility_date": "2026-12-27"
+  "name": "ineshdev"
 }

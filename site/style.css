@@ -371,8 +371,8 @@ details a{display:block;margin-top:10px}
 .strip>div{max-width:1080px;margin:auto}
 .strip a{opacity:.84}
 .map .beam{opacity:0;stroke-opacity:1;stroke-dasharray:9 91;stroke-width:2;stroke-linecap:round}
-.map.travel .beam{animation:route 3.15s var(--delay) ease-in-out both}
-.map.travel i:before{animation:pulse 1.95s ease-out 2}
+.map.travel .beam{animation:route 3.15s var(--delay) ease-in-out infinite}
+.map.travel i:before{animation:pulse 1.95s ease-out infinite}
 @keyframes route{0%{opacity:0;stroke-dashoffset:9}10%,85%{opacity:1}100%{opacity:0;stroke-dashoffset:-99}}
 /* Service directory */
 .breadth{width:min(calc(100% - 40px),1240px);margin-inline:auto}
@@ -478,3 +478,8 @@ body:has(.directory):not(.scrolled) header:not(.open){background:#ffffffc9;backd
 
 
 
+
+/* Logo-only portfolio strip and public contact details */
+.logo-only>div{gap:26px;align-items:center}.logo-only a{min-height:58px;min-width:70px}.logo-only .product-icon{width:64px;height:55px;object-fit:contain}.logo-only a[aria-label="Helax AI"] img{width:55px;height:63px}.footcontacts{display:grid;gap:11px;margin-top:12px}.footcontacts a{color:inherit}.motion-setting{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}.motion-off .map.travel .beam,.motion-off .map.travel i:before{animation:none!important;opacity:0}.contact-actions{gap:14px;justify-content:center}.contact-actions .button,.contact-actions .chip{white-space:nowrap}.contact-actions a svg{width:17px;height:17px}
+@media(prefers-reduced-motion:no-preference){.hero .place{animation-delay:80ms}.hero h1{animation-delay:145ms}.hero h1 em{animation:lift .72s .25s var(--ease) backwards}.hero h1 span{animation:lift .72s .36s var(--ease) backwards}.hero p{animation-delay:.45s}.hero .actions{animation-delay:.54s}.hero>.map{animation-delay:.63s}.hero .origin{animation:lift .65s .8s var(--ease) backwards}}
+@media(max-width:600px){.logo-only>div{gap:16px 10px}.logo-only .product-icon{width:55px;height:48px}.logo-only a{min-width:0;min-height:54px}.contact-actions{flex-direction:column}.contact-actions .button,.contact-actions .chip{max-width:100%}}

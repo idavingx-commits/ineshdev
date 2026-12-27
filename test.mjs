@@ -44,7 +44,7 @@ try{
    if(!path.startsWith('/services/')||path==='/services/'||path===pages[5])await audit(page,path)
  }
  for(const url of links){
-  if(url==='mailto:info@ineshdev.us')continue
+  if(['mailto:info@ineshdev.us','tel:+94742366672','https://wa.me/94764001179'].includes(url))continue
   assert.ok(url.startsWith(base+'/'),url)
   const {pathname,hash}=new URL(url)
   assert.ok(targets.has(pathname),url)
@@ -61,14 +61,17 @@ try{
  await page.waitForFunction(()=>document.getAnimations().some(a=>a.animationName==='route'))
  assert.equal(await loc('.map button').count(),0)
  assert.equal(await loc('.map circle').count(),7)
- assert.equal(await loc('.strip .mark.unit-agro').innerText(),'Unit Agro')
- assert.equal(await loc('.strip img').count(),5)
+ assert.equal(await loc('.strip img').count(),6)
+ assert.equal(await loc('.strip a').count(),6)
+ assert.equal((await loc('.strip > div').innerText()).trim(),'')
  assert.equal(await loc('.dark .label img').getAttribute('src'),'/assets/gurulens.webp')
- const motion=await loc('.map').evaluate(el=>el.getAnimations({subtree:true}).map(a=>[a.animationName,a.effect.getComputedTiming().endTime]))
- assert.ok(motion.length>6 && motion.every(([,ms])=>ms<=5000))
- await page.waitForFunction(()=>document.querySelector('.map').getAnimations({subtree:true}).every(a=>a.playState==='finished'),null,{timeout:5500})
- assert.equal(await loc('.beam').first().evaluate(x=>getComputedStyle(x).opacity),'0')
- console.log('Decorative map motion finished. Longest effect in ms',Math.max(...motion.map(m=>m[1])))
+ await page.waitForFunction(()=>document.querySelector('.map').getAnimations({subtree:true}).filter(a=>a.animationName==='route').length===7)
+ await page.waitForFunction(()=>document.querySelector('.map').getAnimations({subtree:true}).filter(a=>a.animationName==='route').every(a=>a.effect.getComputedTiming().endTime===Infinity))
+ assert.ok(await loc('.map').evaluate(el=>el.getAnimations({subtree:true}).some(a=>a.animationName==='route'&&a.playState==='running')))
+ await loc('#motion-setting').evaluate(el=>el.click())
+ assert.ok(await page.evaluate(()=>document.documentElement.classList.contains('motion-off')))
+ await loc('#motion-setting').evaluate(el=>el.click())
+ console.log('Continuous decorative routes and accessible motion preference checked')
  await loc('#services').evaluate(el=>el.scrollIntoView({behavior:'instant'}))
  await page.waitForSelector('.service.arrived')
  await page.waitForSelector('.scrolled')

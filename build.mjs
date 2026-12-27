@@ -19,6 +19,7 @@ const ventures=[
  ['unit-agro','Unit Agro','Venture concept','A project at the concept stage.']
 ].map(([id,name,kind,desc])=>({id,name,kind,desc,url:'/products/#'+id}))
 const email='info@ineshdev.us'
+const call='074 236 6672', callLink='tel:+94742366672', whatsapp='076 400 1179', whatsappLink='https://wa.me/94764001179'
 const icon=name=>readFileSync('node_modules/lucide-static/icons/'+name+'.svg','utf8').replace(/<!--[\s\S]*?-->/,'').replace('<svg','<svg aria-hidden="true"').replace('stroke-width="2"','stroke-width="1.7"')
 const arrow=icon('chevron-right')
 const link=(url,label,style='textlink')=>`<a class="${style}" href="${url}">${label}${style==='textlink'?arrow:''}</a>`
@@ -33,12 +34,12 @@ function symbol(key='tiles'){
  }
  return `<svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">${paths[key]}</svg>`
 }
-const productIcon=v=>v.id==='unit-agro'?'':`<img class="product-icon" width="36" height="36" src="/assets/${v.id}.webp" alt="">`
+const productIcon=v=>`<img class="product-icon" width="36" height="36" src="/assets/${v.id}${v.id==='unit-agro'?'.svg':'.webp'}" alt="">`
 const sectionLabel=label=>`<div class="label">${label==='Featured product'?productIcon(ventures[0]):symbol(label==='What we do'?'tools':label==='How we work'?'steps':label==='Contact'?'talk':'tiles')}${label}</div>`
 function mark(v) {
  return `<span class="mark ${v.id}">${productIcon(v)}<span>${v.name}</span></span>`
 }
-const strip=`<section class="strip wrap" data-show><h2>${symbol()}Our Products &amp; Ventures</h2><div>${[5,3,1,2,4,0].map(i=>`<a href="${ventures[i].url}">${mark(ventures[i])}</a>`).join('')}</div></section>`
+const strip=`<section class="strip wrap logo-only" data-show><h2>${symbol()}Our Products &amp; Ventures</h2><div>${[5,3,1,2,4,0].map(i=>`<a href="${ventures[i].url}" aria-label="${ventures[i].name}">${productIcon(ventures[i])}</a>`).join('')}</div></section>`
 const promo=v=>`<a class="promo" href="${v.url}"><div class="art ${v.id}">${v.id==='gurulens'?'<img src="/assets/learning-together.svg" alt="">':mark(v)}</div><strong><span class="caption ${v.id}">${productIcon(v)}${v.name}</span> ${icon('arrow-up-right')}</strong><small>${v.kind}</small></a>`
 const serviceGroups=()=>['Development','Media & marketing'].map((label,i)=>`<div class="group"><span>${label}</span>${services.slice(i*4,i*4+4).map(s=>`<a href="${s.url}">${icon(s.icon)}<span>${s.name}<small>${s.short}</small></span></a>`).join('')}</div>`).join('')
 const panels={
@@ -101,11 +102,11 @@ const about=`<section class="soft block"><div class="wrap story">${split('The st
 const catalogue=`<section class="wrap block">${sectionLabel('Products &amp; ventures')}<h2>More from Inesh Dev.</h2><div class="catalogue">${ventures.slice(1).map(v=>`<article data-show id="${v.id}"><h3>${mark(v)}</h3><div><strong>${v.kind}</strong><p>${v.desc}</p></div>${link('/contact/?topic='+v.id,'Enquire')}</article>`).join('')}</div></section>`
 const cta=`<section class="soft block center"><div class="wrap" data-show><h2>What do you have in mind?</h2><p>A rough idea is enough. Tell us what you want to make and who it’s for.</p><div class="actions">${link('/contact/','Start a project','button')}${link('/about/','About Inesh Dev')}</div></div></section>`
 const footGroup=(name,entries)=>`<details open><summary>${name}${icon('chevron-down')}</summary>${entries.map(e=>`<a href="${e.url}">${e.name}</a>`).join('')}</details>`
-const footer=`<footer class="dark"><div class="wrap"><div class="footgrid"><div>${logo}<p>Software and media production<br>from Sri Lanka.</p><a href="mailto:${email}">${email}</a></div>
-${footGroup('Development',services.slice(0,4))}${footGroup('Media & marketing',services.slice(4))}${footGroup('Products & ventures',ventures)}
+const footer=`<footer class="dark"><div class="wrap"><div class="footgrid"><div>${logo}<p>Software and media production<br>from Sri Lanka.</p><a href="mailto:${email}">${email}</a><div class="footcontacts"><a href="${callLink}">Call ${call}</a><a href="${whatsappLink}" target="_blank" rel="noopener noreferrer">WhatsApp ${whatsapp}</a></div></div>
+ ${footGroup('Development',services.slice(0,4))}${footGroup('Media & marketing',services.slice(4))}${footGroup('Products & ventures',ventures)}
 ${footGroup('Studio',[{name:'About',url:'/about/'},{name:'All services',url:'/services/'},{name:'How we work',url:'/about/#approach'},{name:'Contact',url:'/contact/'}])}</div>
-<div class="end"><span>© ${new Date().getFullYear()} Inesh Dev</span><a href="#top">Back to top ↑</a><span>Sri Lanka · <time></time></span></div></div></footer>`
-const contact=intro('Contact','Let’s talk about your project.','Write to Inesh Dev directly or prepare a short brief below.',`<div class="actions"><a class="button" href="mailto:${email}">${email} ${icon('send')}</a><button class="chip copy">${icon('copy')} Copy email</button></div>`)+`<section class="block soft"><div class="wrap brief"><div><h2>Project brief</h2><p>Choose a topic and add a few details. This opens a draft in your email app for you to review and send.</p><p>Prefer webmail? Copy the brief and email it to <a href="mailto:${email}">${email}</a>.</p></div>
+<div class="end"><span>© ${new Date().getFullYear()} Inesh Dev</span><a href="#top">Back to top ↑</a><button class="motion-setting" id="motion-setting" type="button" aria-pressed="false">Reduce map motion</button><span>Sri Lanka · <time></time></span></div></div></footer>`
+const contact=intro('Contact','Let’s talk about your project.','Call, WhatsApp or email Inesh Dev directly, or prepare a short brief below.',`<div class="actions contact-actions"><a class="button" href="${whatsappLink}" target="_blank" rel="noopener noreferrer">${icon('message-circle')} WhatsApp ${whatsapp}</a><a class="chip" href="${callLink}">${icon('phone')} Call ${call}</a><a class="textlink" href="mailto:${email}">${email}</a><button class="chip copy">${icon('copy')} Copy email</button></div>`)+`<section class="block soft"><div class="wrap brief"><div><h2>Project brief</h2><p>Choose a topic and add a few details. This opens a draft in your email app for you to review and send.</p><p>Prefer webmail? Copy the brief and email it to <a href="mailto:${email}">${email}</a>.</p></div>
 <form><label>Your name<input required name="name" autocomplete="name" maxlength="85"></label><label>What’s it about?<select name="topic"><option value="">General enquiry</option>${[...services,...ventures].map(item=>`<option value="${item.id}">${item.name}</option>`).join('')}</select></label>
 <label>Project details<textarea required maxlength="900" rows="5" name="details" placeholder="Your idea, audience and timing"></textarea></label><div class="choices"><button class="button">Open email draft ${icon('arrow-up-right')}</button><button class="chip" type="button" id="copybrief">Copy brief</button></div><output aria-live="polite"></output></form></div></section>`
 const benefits=[

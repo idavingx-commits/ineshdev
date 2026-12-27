@@ -120,16 +120,28 @@ if('IntersectionObserver' in window){
       reveal.observe(el)
     }
   }
-  // Start the short route sequence once, when the map first enters view.
+  // Loop decorative routes while each map is visible; stop offscreen.
   const maps=new IntersectionObserver(entries=>{
-    for(const entry of entries)if(entry.isIntersecting){
-      entry.target.classList.add('travel')
-      maps.unobserve(entry.target)
-    }
+    for(const entry of entries)entry.target.classList.toggle('travel',entry.isIntersecting)
   })
   for(const map of all('.map'))maps.observe(map)
+
 }
 
+// No controls overlay the maps. A discreet footer preference is available.
+const motionSetting=one('#motion-setting')
+function setMapMotion(off){
+  document.documentElement.classList.toggle('motion-off',off)
+  if(motionSetting){motionSetting.setAttribute('aria-pressed',String(off));motionSetting.textContent=off?'Enable map motion':'Reduce map motion'}
+}
+let storedMotion=false
+try{storedMotion=localStorage.getItem('inesh-map-motion')==='off'}catch{}
+setMapMotion(storedMotion)
+if(motionSetting)motionSetting.addEventListener('click',()=>{
+  const off=!document.documentElement.classList.contains('motion-off')
+  setMapMotion(off)
+  try{localStorage.setItem('inesh-map-motion',off?'off':'on')}catch{}
+})
 if(one('.demo')){
   let view='welcome'
   const subject=one('#subject'),district=one('#district')
