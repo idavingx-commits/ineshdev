@@ -540,3 +540,20 @@ body:has(.directory):not(.scrolled) header:not(.open){background:#ffffffc9;backd
 #gurulens .features{gap:9px;margin-top:18px}
 #gurulens .features>div{padding:19px}
 }
+
+/* Founder portrait and editorial biography */
+.founder{background:#fafafa;padding-block:clamp(58px,6.8vw,94px)}
+.founder-wrap{display:grid;grid-template-columns:minmax(240px,.88fr) minmax(0,1fr);gap:clamp(35px,6.4vw,95px);align-items:center;max-width:1080px}
+.founder-portrait{margin:0;position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:#2c211d;box-shadow:0 20px 52px #21181720}
+.founder-portrait>img{display:block;width:100%;height:100%;object-fit:contain}
+.founder-portrait:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#0b090840);pointer-events:none}
+.founder-portrait figcaption{position:absolute;left:17px;bottom:17px;z-index:1;background:#fff;border:1px solid #ffffffd9;border-radius:9px;padding:9px 11px;box-shadow:0 5px 18px #0003}
+.founder-portrait figcaption img{width:100px;height:auto;display:block}
+.founder-tag{display:flex;align-items:center;gap:8px;color:#a81218;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:17px}
+.founder-tag span{width:8px;height:8px;border-radius:50%;background:#d51219}
+.founder-copy h2{font-size:clamp(38px,4.6vw,59px);letter-spacing:-.048em;line-height:1.05;color:#151518}
+.founder-copy h2 span{display:block;color:#b51219;font-size:clamp(18px,1.8vw,25px);font-weight:600;letter-spacing:-.016em;margin-top:13px}
+.founder-copy p{font-size:16px;line-height:1.65;color:#505055;margin-top:20px;max-width:550px}
+.founder-copy p.founder-lead{font-size:19px;font-weight:600;color:#202024;line-height:1.45}
+.founder-copy .textlink{display:inline-flex;align-items:center;gap:9px;margin-top:22px}
+@media(max-width:700px){.founder-wrap{grid-template-columns:1fr;gap:27px}.founder-portrait{max-width:520px;border-radius:18px;width:100%}.founder-copy h2{font-size:40px}.founder-copy p{font-size:15px}.founder-copy p.founder-lead{font-size:18px}}
