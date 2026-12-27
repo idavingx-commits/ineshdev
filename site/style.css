@@ -483,3 +483,23 @@ body:has(.directory):not(.scrolled) header:not(.open){background:#ffffffc9;backd
 .logo-only>div{gap:26px;align-items:center}.logo-only a{min-height:58px;min-width:70px}.logo-only .product-icon{width:64px;height:55px;object-fit:contain}.logo-only a[aria-label="Helax AI"] img{width:55px;height:63px}.footcontacts{display:grid;gap:11px;margin-top:12px}.footcontacts a{color:inherit}.motion-setting{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}.motion-off .map.travel .beam,.motion-off .map.travel i:before{animation:none!important;opacity:0}.contact-actions{gap:14px;justify-content:center}.contact-actions .button,.contact-actions .chip{white-space:nowrap}.contact-actions a svg{width:17px;height:17px}
 @media(prefers-reduced-motion:no-preference){.hero .place{animation-delay:80ms}.hero h1{animation-delay:145ms}.hero h1 em{animation:lift .72s .25s var(--ease) backwards}.hero h1 span{animation:lift .72s .36s var(--ease) backwards}.hero p{animation-delay:.45s}.hero .actions{animation-delay:.54s}.hero>.map{animation-delay:.63s}.hero .origin{animation:lift .65s .8s var(--ease) backwards}}
 @media(max-width:600px){.logo-only>div{gap:16px 10px}.logo-only .product-icon{width:55px;height:48px}.logo-only a{min-width:0;min-height:54px}.contact-actions{flex-direction:column}.contact-actions .button,.contact-actions .chip{max-width:100%}}
+
+/* Compact, monochrome venture marks and nonblocking opening reveal */
+.logo-only>div{display:flex;justify-content:center;align-items:center;max-width:560px;gap:20px;flex-wrap:wrap}
+.logo-only a{filter:none;opacity:1;min-width:64px;min-height:58px}
+.logo-only a:hover,.logo-only a:focus-visible{filter:none;opacity:1}
+.logo-only .product-icon{filter:brightness(0);width:62px;height:52px;object-fit:contain}
+.logo-only a[aria-label="Blackwire"] img{filter:grayscale(1) contrast(3)}
+.logo-only a[aria-label="Helax AI"] img{width:48px;height:54px}
+.boot-splash{display:none}
+@media(max-width:640px){.logo-only>div{display:grid;grid-template-columns:repeat(3,minmax(0,68px));gap:14px 18px;max-width:260px}.logo-only a{min-width:0;min-height:52px}.logo-only .product-icon{width:58px;height:46px}}
+@media(prefers-reduced-motion:no-preference){
+.boot-splash{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;background:#fff;pointer-events:none;animation:boot-exit .32s .77s ease-in-out both}
+.boot-inner{display:grid;justify-items:center;gap:24px;animation:boot-enter .4s ease-out both}
+.boot-inner img{width:min(230px,60vw);height:auto}
+.boot-track{display:block;position:relative;width:74px;height:2px;background:#ededed;overflow:hidden;border-radius:4px}
+.boot-track i{position:absolute;inset:0;background:#e0001a;transform-origin:left;animation:boot-progress .72s cubic-bezier(.22,.61,.36,1) both}
+@keyframes boot-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes boot-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes boot-exit{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+}

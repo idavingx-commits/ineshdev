@@ -166,7 +166,7 @@ ${key?`<link rel="canonical" href="${url}">`:'<meta name="robots" content="noind
 <link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Inesh Dev',url:base+'/',email,logo:base+'/assets/inesh-dev.webp'})}</script><script defer src="/app.js"></script>
-</head><body>${header(key)}<main id="main">${body}</main>${footer}</body></html>`
+</head><body>${key==='home'?'<div class="boot-splash" aria-hidden="true"><div class="boot-inner"><img src="/assets/inesh-dev.webp" width="660" height="120" alt=""><span class="boot-track"><i></i></span></div></div>':''}${header(key)}<main id="main">${body}</main>${footer}</body></html>`
  if(key)mkdirSync('site'+path,{recursive:true})
  writeFileSync('site'+path+(key?'index.html':''),html)
 }
