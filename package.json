@@ -1,0 +1,19 @@
+{
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "d3-geo": "^3.1.2",
+    "lucide-static": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "name": "inesh-dev",
+  "private": true,
+  "scripts": {
+    "start": "node serve.mjs",
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  }
+}
