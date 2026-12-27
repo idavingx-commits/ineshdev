@@ -503,3 +503,40 @@ body:has(.directory):not(.scrolled) header:not(.open){background:#ffffffc9;backd
 @keyframes boot-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes boot-exit{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 }
+
+/* GuruLens spotlight — a dedicated product identity, independent of the studio red. */
+#gurulens{--guru:#1769c4;--muted:#485b75;--red:#145ca9;--line:#d7e4f4;color:#132b45;background:radial-gradient(ellipse at 82% 12%,#d9edff 0,transparent 50%),linear-gradient(145deg,#f6faff 0%,#eaf4ff 62%,#f7fbff 100%);padding-block:clamp(64px,7vw,100px)}
+#gurulens .wrap{max-width:1080px}
+#gurulens .split{align-items:center;column-gap:8%;margin-bottom:32px}
+#gurulens .split h2{font-size:clamp(32px,4vw,50px);line-height:1.08;max-width:12em;letter-spacing:-.045em}
+#gurulens .label{color:#145ca9;background:#fff;border:1px solid #d3e4f8;border-radius:999px;padding:7px 12px;width:max-content;font-size:13px;font-weight:700;letter-spacing:0;box-shadow:0 3px 12px #3468a20b;margin-bottom:18px}
+#gurulens .label img{filter:none;width:23px;height:23px}
+#gurulens .split p{color:#485b75;line-height:1.65}
+#gurulens .split .textlink{color:#145ca9;font-weight:650}
+#gurulens .demo{max-width:100%;border:1px solid #d6e5f5;border-radius:24px;box-shadow:0 22px 60px #254b7830,0 4px 12px #254b780d;--red:#1769c4}
+#gurulens .demobar{padding:16px 4%;border-bottom:1px solid #dce8f5;background:#fff}
+#gurulens .demobar .mark{color:#18395e;font-size:20px}
+#gurulens .demobar small{font-size:12px;color:#4b6380;border:1px solid #dce8f5;background:#f1f7ff;border-radius:50px;padding:6px 12px}
+#gurulens .scene{background:radial-gradient(ellipse at 84% 80%,#d4ecff 0,transparent 61%),linear-gradient(120deg,#eef7ff,#e4f0ff);min-height:330px}
+#gurulens .scene strong{color:#17385f}
+#gurulens .scene strong em{color:#1769c4}
+#gurulens .scene .button{background:#1769c4;color:white}
+#gurulens .scene .chip{border:1px solid #c1d4ee;background:white;color:#18395e}
+#gurulens .demofoot{background:#fff;border-top:1px solid #e4edf7}
+#gurulens .demofoot button[aria-pressed=true]{border-color:#1769c4;color:#145ca9}
+#gurulens .sample{box-shadow:0 8px 26px #174d831a;border:1px solid #d6e5f5}
+#gurulens .features{gap:12px;background:transparent;border:0;margin-top:25px;border-radius:0;overflow:visible}
+#gurulens .features>div{background:#fff;border:1px solid #d6e4f5;border-radius:17px;padding:23px;box-shadow:0 7px 22px #244a7610}
+#gurulens .features svg{color:#1769c4;background:#eaf3ff;width:42px;height:42px;padding:9px;border-radius:12px;margin-bottom:14px}
+#gurulens .features h3{color:#17385f;font-size:19px}
+#gurulens .features p{color:#485b75;font-size:14px;line-height:1.5;margin-top:8px}
+@media(max-width:700px){
+#gurulens .split{margin-bottom:22px}
+#gurulens .split h2{max-width:15em}
+#gurulens .demo{border-radius:18px}
+#gurulens .scene{min-height:350px}
+#gurulens .demobar small{font-size:10px;padding:5px 8px;max-width:124px}
+#gurulens .demobar .mark{font-size:17px}
+#gurulens .features{gap:9px;margin-top:18px}
+#gurulens .features>div{padding:19px}
+}
