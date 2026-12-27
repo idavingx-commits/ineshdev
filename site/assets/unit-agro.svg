@@ -1,3 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 100" role="img" aria-label="Unit Agro U and wave mark traced from supplied banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 100" role="img" aria-label="Unith Agro U and wave mark traced from supplied banner">
 <defs><mask id="wave-cut"><rect width="112" height="100" fill="white"/><path d="M39 55C55 40 68 45 82 52S101 63 110 57" fill="none" stroke="black" stroke-width="20" stroke-linecap="round"/></mask></defs>
 <g fill="#161616"><path mask="url(#wave-cut)" d="M9 9H28V66Q28 77 40 77H54Q70 77 70 62V9H87V63Q87 92 58 92H39Q9 92 9 66Z"/><path d="M39 55C53 40 67 44 82 52C94 59 102 62 110 57C105 70 98 77 86 73C67 63 57 52 39 60Z"/></g></svg>

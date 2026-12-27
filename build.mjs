@@ -16,7 +16,7 @@ const ventures=[
  ['devdesk','DevDesk OS','In development','A Windows workspace for notes, clipboard history, focus sessions and quick commands.'],
  ['blackwire','Blackwire','Venture concept','An early-stage technology venture.'],
  ['helax','Helax AI','Creative AI','Inesh Dev supported coordination for PIXORA 1.0, an AI image competition involving Helax AI.'],
- ['unit-agro','Unit Agro','Venture concept','A project at the concept stage.']
+ ['unit-agro','Unith Agro','Venture concept','A project at the concept stage.']
 ].map(([id,name,kind,desc])=>({id,name,kind,desc,url:'/products/#'+id}))
 const email='info@ineshdev.us'
 const call='074 236 6672', callLink='tel:+94742366672', whatsapp='076 400 1179', whatsappLink='https://wa.me/94764001179'

@@ -557,3 +557,21 @@ body:has(.directory):not(.scrolled) header:not(.open){background:#ffffffc9;backd
 .founder-copy p.founder-lead{font-size:19px;font-weight:600;color:#202024;line-height:1.45}
 .founder-copy .textlink{display:inline-flex;align-items:center;gap:9px;margin-top:22px}
 @media(max-width:700px){.founder-wrap{grid-template-columns:1fr;gap:27px}.founder-portrait{max-width:520px;border-radius:18px;width:100%}.founder-copy h2{font-size:40px}.founder-copy p{font-size:15px}.founder-copy p.founder-lead{font-size:18px}}
+
+/* Footer refinement: studio identity, organized links and contact information. */
+footer.dark{position:relative;background:#111114;border-top:3px solid #d51219;padding:clamp(45px,6vw,76px) 0 22px}
+footer .wrap{max-width:1180px}
+footer .footgrid{gap:28px;align-items:start}
+footer .footgrid>div:first-child .brand{display:inline-flex;max-width:175px}
+footer .footgrid>div:first-child .brand img{width:100%;height:auto}
+footer .footgrid p{font-size:16px;line-height:1.5;color:#f0f0f2;margin:17px 0}
+footer .footgrid summary{font-size:14px;font-weight:650;color:#fff;letter-spacing:.01em;margin-bottom:15px}
+footer .footgrid details>a{color:#bfc0c6;font-size:13px;line-height:1.45;padding:3px 0;transition:color .2s}
+footer .footgrid details>a:hover,footer .footgrid details>a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:4px}
+footer .footcontacts{gap:8px;margin-top:11px}
+footer .footcontacts a{color:#e5e5e8;font-size:13px}
+footer .end{border-color:#39393d;margin-top:42px;padding-top:19px;gap:14px;color:#bfc0c6}
+footer .end a,footer .end button{color:#e5e5e8}
+footer .end a:hover{color:#fff}
+@media(max-width:900px){footer .footgrid{gap:20px}footer .footgrid details>a{font-size:14px}}
+@media(max-width:700px){footer .footgrid{display:block}footer .footgrid>div:first-child{padding-bottom:24px}footer .footgrid summary{margin-bottom:10px}footer .footgrid details{border-color:#333337;padding:14px 0}footer .end{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px;font-size:12px}footer .end span:last-child{width:auto}footer .footgrid details>a{padding:5px 0}}
