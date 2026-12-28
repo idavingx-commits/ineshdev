@@ -204,25 +204,58 @@ if(form){
   const topic=form.elements.topic
   const query=new URLSearchParams(location.search).get('topic')
   if([...topic.options].some(o=>o.value===query))topic.value=query
-  const title=()=>topic.selectedOptions[0].textContent+' — '+form.elements.name.value.trim()
-  const message=()=>title()+'\n\n'+form.elements.details.value.trim()
-  const email='info@ineshdev.us'
-  async function copy(button,text){
-    const old=button.innerHTML
+  const details=form.elements.details
+  const submit=one('form [type=submit]')
+  submit.disabled=false
+  const output=one('output')
+  function note(text,state=''){
+    output.textContent=text
+    output.dataset.state=state
+  }
+  function promptForTopic(){
+    const careers=topic.value==='careers'
+    one('#details-label').textContent=careers?'Your introduction':'Project details'
+    details.placeholder=careers?'Tell us about your interests and one project. No CV or sensitive information.':'What do you need, who is it for and when?'
+  }
+  promptForTopic()
+  topic.onchange=promptForTopic
+  async function copy(text,label){
     try{
       await navigator.clipboard.writeText(text)
-      button.textContent='Copied'
-      button.disabled=true
-      setTimeout(()=>{button.innerHTML=old;button.disabled=false},1700)
-    }catch{
-      window.prompt('Copy this text',text)
-    }
+      note(label+' copied.','copied')
+    }catch{window.prompt('Copy this text',text)}
   }
-  one('.copy').onclick=e=>copy(e.currentTarget,email)
-  one('#copybrief').onclick=e=>{if(form.reportValidity())copy(e.currentTarget,message())}
-  form.onsubmit=e=>{
+  one('.copy').onclick=()=>copy(one('.direct a').textContent.trim(),'Email address')
+  one('#copybrief').onclick=()=>copy(topic.selectedOptions[0].textContent+' — '+form.elements.name.value.trim()+'\n\n'+details.value.trim(),'Brief')
+  form.addEventListener('input',()=>note(''))
+  form.onsubmit=async e=>{
     e.preventDefault()
-    one('output').textContent='If your email app didn’t open, copy your brief and send it to '+email+'.'
-    location.href='mailto:'+email+'?subject='+encodeURIComponent(title())+'&body='+encodeURIComponent(message())
+    if(submit.disabled)return
+    const data=Object.fromEntries(new FormData(form))
+    if(!data.name.trim()||data.details.trim().length<10){
+      note('Add your name and at least 10 characters of detail.','error')
+      const invalid=!data.name.trim()?form.elements.name:details
+      invalid.focus()
+      return
+    }
+    const controls=[...form.elements].filter(el=>el.tagName!=='OUTPUT')
+    controls.forEach(el=>el.disabled=true)
+    note('Sending your enquiry…')
+    try{
+      const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)})
+      const result=await res.json()
+      if(res.status!==201||!result.id){
+        note(result.error||'We couldn’t confirm delivery. Please try again or email us.','error')
+        return
+      }
+      form.reset()
+      promptForTopic()
+      note('Thank you. Your enquiry has been received.','success')
+    }catch{
+      note('We couldn’t confirm delivery. Your details are still here. Please try again or contact us directly.','error')
+    }finally{
+      controls.forEach(el=>el.disabled=false)
+      output.focus({preventScroll:true})
+    }
   }
 }

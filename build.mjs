@@ -1,15 +1,15 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 
 const services=[
- ['website-development','Website Development','panels-top-left','Responsive sites and web apps','Give visitors a clear path from the first page to a booking, purchase or enquiry.','Page structure and UI/UX design','Mobile and desktop development','Search metadata and launch checks','What should a visitor do first? Send an existing site, a few examples or even a rough list of pages.'],
- ['business-systems','Business Systems','blocks','Custom apps and internal tools','Bring orders, records and everyday tasks into an app built around how your business works.','Workflow and interface design','Software and app development','Data imports and reporting','Show us how one order moves through your business today. A blank form or sample spreadsheet is enough.'],
- ['education-systems','Education Systems','graduation-cap','Learning platforms and class tools','Help students find the right teacher and give educators a place to organise their classes.','Teacher and subject discovery','Class listings and timetables','Student and teacher interfaces','Tell us who will use the system, what they need to find and how you currently manage classes.'],
- ['whatsapp-automations','WhatsApp Automations','messages-square','Enquiries, replies and handoffs','Answer common questions on WhatsApp and pass conversations to a person when they need a closer look.','Conversation design','Replies and reminders','AI replies with human review','Share the questions you hear most often, with personal details removed. We can map which replies need a person.'],
- ['photography-coverage','Photography Coverage','camera','Event and brand photography','Plan a shoot with Davin Studios around the people, details and moments you want to remember.','Shot planning','Location photography','Photo selection and editing','Include the date, venue, key moments and where the photographs will appear.'],
- ['videography-coverage','Videography Coverage','video','Events and on-location filming','Capture a performance, an event or the people behind a brand with Davin Studios.','Coverage plan and shot list','On-location video and sound','Highlights and social cuts','Send a schedule, the location and any must-have shots. Mention where the finished film will be shown.'],
- ['film-video-editing','Film / Video Editing','clapperboard','Short films, reels and post-production','Turn raw footage into a finished film, from the first story cut to the final sound mix.','Story and pacing','Colour and sound editing','Captions and platform exports','Describe the footage, target running time and audience. A reference film helps us understand the pace.'],
- ['social-media-marketing','Social Media Marketing','megaphone','Campaigns and content planning','Plan what to share, produce the visuals and shape each post for the people you want to reach.','Audience and channel planning','Campaign visuals and short videos','Publishing calendar and review','Tell us which channels you use, who you want to reach and what you want them to do.']
-].map(([id,name,icon,short,desc,...rest])=>({id,name,icon,short,desc,items:rest.slice(0,3),ask:rest[3],url:'/services/'+id+'/'}))
+ ['website-development','Website Development','panels-top-left','Responsive sites and web apps','Inesh Dev','A responsive website that guides visitors from your services to a booking or enquiry.','designs and builds websites for phones and desktops. A visitor can compare your services, choose one and send an enquiry from the same site.','Page structure and UI/UX design','Mobile and desktop development','Search metadata and launch checks','What should a visitor do first? Send an existing site, a few examples or even a rough list of pages.'],
+ ['business-systems','Business Systems','blocks','Custom apps and internal tools','Inesh Dev','An internal app to track orders, update records and turn spreadsheet data into reports.','builds internal apps around your workflow. For example, you can import a spreadsheet, update orders and review a report without copying entries between files.','Workflow and interface design','Software and app development','Data imports and reporting','Show us how one order moves through your business today. A blank form or sample spreadsheet is enough.'],
+ ['education-systems','Education Systems','graduation-cap','Learning platforms and class tools','Inesh Dev','A platform where students can find teachers, compare classes and check timetables.','builds education platforms for students and teachers. Teachers can organise class listings, while students can search by subject and compare timetables.','Teacher and subject discovery','Class listings and timetables','Student and teacher interfaces','Tell us who will use the system, what they need to find and how you currently manage classes.'],
+ ['whatsapp-automations','WhatsApp Automations','messages-square','Enquiries, replies and handoffs','Inesh Dev','Automated replies to common questions, with reminders and a handover to a person when needed.','sets up WhatsApp replies and reminders around the questions customers ask most. You choose which conversations need a personal reply.','Conversation design','Replies and reminders','AI replies with human review','Share the questions you hear most often, with personal details removed. We can map which replies need a person.'],
+ ['photography-coverage','Photography Coverage','camera','Event and brand photography','Davin Studios','A selection of edited photographs of your event, the people involved or your brand at work.','plans the shots with you, photographs the event or location and delivers a selection of edited images. The shot list can cover key moments, portraits and details.','Shot planning','Location photography','Photo selection and editing','Include the date, venue, key moments and where the photographs will appear.'],
+ ['videography-coverage','Videography Coverage','video','Events and on-location filming','Davin Studios','On-location filming and sound recording for an event film, highlights or short social clips.','records picture and sound on location. A shot list guides coverage of your event or performance, from the opening scene to the moments you want in the highlights.','Coverage plan and shot list','On-location video and sound','Highlights and social cuts','Send a schedule, the location and any must-have shots. Mention where the finished film will be shown.'],
+ ['film-video-editing','Film / Video Editing','clapperboard','Short films, reels and post-production','Davin Studios','A finished film or reel cut from your footage, with colour, sound and captions prepared for release.','edits your footage into a short film or reel. The edit covers pacing, colour and sound, with captions and exports for the platforms you choose.','Story and pacing','Colour and sound editing','Captions and platform exports','Describe the footage, target running time and audience. A reference film helps us understand the pace.'],
+ ['social-media-marketing','Social Media Marketing','megaphone','Campaigns and content planning','Inesh Dev','A publishing calendar with campaign visuals and short videos tailored to your audience.','plans posts for your audience and channels. You get a publishing calendar, campaign visuals and short videos to review before posting.','Audience and channel planning','Campaign visuals and short videos','Publishing calendar and review','Tell us which channels you use, who you want to reach and what you want them to do.']
+].map(([id,name,icon,short,provider,desc,detail,...rest])=>({id,name,icon,short,provider,desc,detail:provider+" "+detail,items:rest.slice(0,3),ask:rest[3],url:'/services/'+id+'/'}))
 const ventures=[
  ['gurulens','GuruLens','Beta Version','A Sri Lankan education project for discovering teachers, browsing classes and connecting with school communities.'],
  ['frame','FrameAI Studio','Coming Soon','A desktop video editor that brings AI-assisted tools into the editing timeline.'],
@@ -41,7 +41,9 @@ function mark(v) {
  return `<span class="mark ${v.id}">${productIcon(v)}<span>${v.name}</span></span>`
 }
 const strip=`<section class="strip wrap logo-only" data-show><h2>${symbol()}Our Products &amp; Ventures</h2><div>${[5,3,1,2,4,0].map(i=>`<a href="${ventures[i].url}" aria-label="${ventures[i].name}">${productIcon(ventures[i])}</a>`).join('')}</div></section>`
-const promo=v=>`<a class="promo" href="${v.url}"><div class="art ${v.id}">${v.id==='gurulens'?'<img src="/assets/learning-together.svg" alt="">':mark(v)}</div><strong><span class="caption ${v.id}">${productIcon(v)}${v.name}</span>${icon('arrow-up-right')}</strong>${release(v)}</a>`
+const guruURL='https://gurulens.us/'
+const exploreGuru=`<a class="textlink guru-link" href="${guruURL}">Explore GuruLens ${icon('arrow-up-right')}</a>`
+const promo=v=>`<a class="promo" href="${v.id==='gurulens'?guruURL:v.url}"><div class="art ${v.id}">${v.id==='gurulens'?'<img src="/assets/learning-together.svg" alt="">':mark(v)}</div><strong><span class="caption ${v.id}">${productIcon(v)}${v.name}</span>${icon('arrow-up-right')}</strong><span class="promo-status">${release(v)}${v.id==='gurulens'?'<span>Explore GuruLens</span>':''}</span></a>`
 const serviceGroups=()=>['Development','Media & marketing'].map((label,i)=>`<div class="group"><span>${label}</span>${services.slice(i*4,i*4+4).map(s=>`<a href="${s.url}">${icon(s.icon)}<span>${s.name}<small>${s.short}</small></span></a>`).join('')}</div>`).join('')
 const panels={
  services:`<div class="columns">${serviceGroups()}<div class="group feature"><span>Featured product</span>${promo(ventures[0])}</div></div>`,
@@ -52,11 +54,11 @@ function header(current){
  const menu=(key,label)=>`<div class="dropdown"><button class="trigger" aria-expanded="false" aria-controls="panel-${key}"${active(key)}>${label}${icon('chevron-down')}</button>
  <div class="panel" id="panel-${key}" inert><div class="wide">${panels[key]}<div class="links">${key==='services'?link('/services/','All services')+link('/about/#approach','How we work'):link('/products/','All products &amp; ventures')+link('/products/#gurulens','Try the GuruLens demo')}${link('/contact/','Contact us')}</div></div></div></div>`
  return `<a class="skip" href="#main">Skip to content</a><div class="shade"></div><header><div class="bar wide">${logo}
- <nav aria-label="Main"><a href="/"${active('home')}>Home</a><a href="/about/"${active('about')}>About</a>${menu('services','Services')}${menu('products','Products &amp; Ventures')}</nav>
+ <nav aria-label="Main"><a href="/"${active('home')}>Home</a><a href="/about/"${active('about')}>About</a>${menu('services','Services')}${menu('products','Products &amp; Ventures')}<a href="/careers/"${active('careers')}>Careers</a></nav>
  <a href="/contact/" class="button talk"${active('contact')}>Let’s talk ${icon('send')}</a>
  <button class="burger" aria-expanded="false" aria-label="Open menu" aria-controls="mobile"><i></i><i></i></button></div></header>
  <dialog id="mobile" aria-label="Site navigation"><div class="mobhead">${logo}<button class="back" hidden>${icon('chevron-left')} Menu</button><button aria-label="Close menu" class="close">${icon('x')}</button></div>
- <div class="mobbody"><div id="rootmenu"><nav aria-label="Mobile"><a href="/"${active('home')}>Home</a><a href="/about/"${active('about')}>About</a><button data-go="services"${active('services')}>Services ${arrow}</button><button data-go="products"${active('products')}>Products &amp; Ventures ${arrow}</button></nav>
+ <div class="mobbody"><div id="rootmenu"><nav aria-label="Mobile"><a href="/"${active('home')}>Home</a><a href="/about/"${active('about')}>About</a><button data-go="services"${active('services')}>Services ${arrow}</button><button data-go="products"${active('products')}>Products &amp; Ventures ${arrow}</button><a href="/careers/"${active('careers')}>Careers</a></nav>
  <div class="between">Featured work ${link('/products/','View all')}</div><div class="rail">${ventures.slice(0,3).map(promo).join('')}</div></div>
  <div id="mob-services" hidden><h2>Services</h2>${link('/services/','All services')}${serviceGroups()}</div>
  <div id="mob-products" hidden><h2>Products &amp; Ventures</h2>${link('/products/','View all')}${ventures.map(v=>`<a class="mobitem" href="${v.url}">${mark(v)}${arrow}</a>`).join('')}</div></div>
@@ -72,10 +74,15 @@ const hero=`<section class="hero"><div class="place"><img class="lion" src="/ass
 <div class="actions">${link('/contact/','Start a project','button')}${link('#work','Explore our work')}</div>${map}</section>`
 const intro=(label,title,desc,extra='')=>`<section class="intro wrap">${sectionLabel(label)}<h1>${title}</h1><p>${desc}</p>${extra}</section>`
 const split=(label,title,desc,extra='')=>`<div class="split" data-show><div>${sectionLabel(label)}<h2>${title}</h2></div><div><p>${desc}</p>${extra}</div></div>`
+function serviceTop(s,tile=false){
+ const glyph=icon(s.icon)
+ return `<span class="service-top">${tile?`<span class="tileicon">${glyph}</span>`:glyph}<span class="provider">By <strong>${s.provider}</strong></span></span>`
+}
+const serviceLabel=s=>link('/services/','Services')+`<img class="provider-mark" src="/assets/${s.provider==='Davin Studios'?'davin':'inesh-dev'}.webp" alt="${s.provider}" width="88" height="28">`
 const grid=()=>`<section class="soft block" id="services"><div class="wrap">${split('What we do','Development and creative services.','Start with a website, a tool for your business or a shoot with Davin Studios. Choose a service to see what’s involved.',link('/services/','All services'))}
-<div class="grid">${services.map(s=>`<a href="${s.url}" data-show class="service">${icon(s.icon)}<h3>${s.name}</h3><p>${s.desc}</p><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul><span class="textlink">View service ${arrow}</span></a>`).join('')}</div></div></section>`
+<div class="grid">${services.map(s=>`<a href="${s.url}" data-show class="service">${serviceTop(s)}<h3>${s.name}</h3><p>${s.desc}</p><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul><span class="textlink">View service ${arrow}</span></a>`).join('')}</div></div></section>`
 const demo=`<section class="dark block" id="gurulens"><div class="wrap">
-${split('Featured product','GuruLens connects students with teachers.','Finding a class in Sri Lanka starts with a few practical questions. What do you want to learn? Where can you study? GuruLens brings teacher discovery and class browsing together.',link('/services/education-systems/','About education systems'))}
+${split('Featured product','GuruLens connects students with teachers.','Finding a class in Sri Lanka starts with a few practical questions. What do you want to learn? Where can you study? GuruLens brings teacher discovery and class browsing together.',`<div class="guru-actions">${exploreGuru}${link('/services/education-systems/','About education systems')}</div>`)}
 <div class="demo" data-show><div class="demobar">${mark(ventures[0])}<small>Interactive demo · Sample data</small></div>
 <div class="scene" id="welcome"><div><strong>Learning <em>together.</em></strong><p>Find a teacher or explore classes in your subject.</p><div class="choices"><button class="button" data-view="teachers">Explore teachers</button><button class="chip" data-view="classes">Browse classes</button></div></div><img loading="lazy" src="/assets/learning-together.svg" width="620" height="200" alt=""></div>
 <div class="scene" id="search" hidden><div><button class="return" data-view="welcome">${icon('arrow-left')} Back</button><h3 tabindex="-1">Explore teachers</h3>
@@ -106,11 +113,33 @@ const cta=`<section class="soft block center"><div class="wrap" data-show><h2>Wh
 const footGroup=(name,entries)=>`<details open><summary>${name}${icon('chevron-down')}</summary>${entries.map(e=>`<a href="${e.url}">${e.name}</a>`).join('')}</details>`
 const footer=`<footer class="dark"><div class="wrap"><div class="footgrid"><div>${logo}<p>Software and media production<br>from Sri Lanka.</p><a href="mailto:${email}">${email}</a><div class="footcontacts"><a href="${callLink}">Call ${call}</a><a href="${whatsappLink}" target="_blank" rel="noopener noreferrer">WhatsApp ${whatsapp}</a></div></div>
  ${footGroup('Development',services.slice(0,4))}${footGroup('Media & marketing',services.slice(4))}${footGroup('Products & ventures',ventures)}
-${footGroup('Studio',[{name:'About',url:'/about/'},{name:'All services',url:'/services/'},{name:'How we work',url:'/about/#approach'},{name:'Contact',url:'/contact/'}])}</div>
+${footGroup('Studio',[{name:'About',url:'/about/'},{name:'All services',url:'/services/'},{name:'How we work',url:'/about/#approach'},{name:'Careers',url:'/careers/'},{name:'Contact',url:'/contact/'}])}</div>
 <div class="end"><span>© ${new Date().getFullYear()} Inesh Dev</span><a href="#top">Back to top ↑</a><button class="motion-setting" id="motion-setting" type="button" aria-pressed="false">Reduce map motion</button><span>Sri Lanka · <time></time></span></div></div></footer>`
-const contact=intro('Contact','Let’s talk about your project.','Call, WhatsApp or email Inesh Dev directly, or prepare a short brief below.',`<div class="actions contact-actions"><a class="button" href="${whatsappLink}" target="_blank" rel="noopener noreferrer">${icon('message-circle')} WhatsApp ${whatsapp}</a><a class="chip" href="${callLink}">${icon('phone')} Call ${call}</a><a class="textlink" href="mailto:${email}">${email}</a><button class="chip copy">${icon('copy')} Copy email</button></div>`)+`<section class="block soft"><div class="wrap brief"><div><h2>Project brief</h2><p>Choose a topic and add a few details. This opens a draft in your email app for you to review and send.</p><p>Prefer webmail? Copy the brief and email it to <a href="mailto:${email}">${email}</a>.</p></div>
-<form><label>Your name<input required name="name" autocomplete="name" maxlength="85"></label><label>What’s it about?<select name="topic"><option value="">General enquiry</option>${[...services,...ventures].map(item=>`<option value="${item.id}">${item.name}</option>`).join('')}</select></label>
-<label>Project details<textarea required maxlength="900" rows="5" name="details" placeholder="Your idea, audience and timing"></textarea></label><div class="choices"><button class="button">Open email draft ${icon('arrow-up-right')}</button><button class="chip" type="button" id="copybrief">Copy brief</button></div><output aria-live="polite"></output></form></div></section>`
+const topics=[{id:'general',name:'General enquiry'},...services,...ventures,{id:'careers',name:'Careers'}]
+writeFileSync('topics.json',JSON.stringify(Object.fromEntries(topics.map(({id,name})=>[id,name])),null,2)+'\n')
+const contact=`<section class="wrap reach">
+<div class="reach-intro">${sectionLabel('Contact')}
+<h1>Let’s <em>talk.</em></h1>
+<p>Tell us what you’re working on. Davin Studios handles photography, filming and editing. Inesh Dev handles software and marketing.</p>
+<div class="direct">
+<div><a href="mailto:${email}">${icon('mail')}${email}</a><button class="copy" aria-label="Copy email address">${icon('copy')}</button></div>
+<a href="${callLink}">${icon('phone')}Call ${call}</a>
+<a href="${whatsappLink}" target="_blank" rel="noopener noreferrer">${icon('message-circle')}WhatsApp ${whatsapp} ${icon('arrow-up-right')}</a>
+</div></div>
+<form method="post" action="/api/enquiries" aria-labelledby="brief-title">
+<h2 id="brief-title">Send an enquiry</h2>
+<label>Your name<input name="name" required autocomplete="name" maxlength="85"></label>
+<label>Email address<input type="email" required autocomplete="email" name="email" maxlength="254"></label>
+<label>Topic<select name="topic">${topics.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select></label>
+<label><span>Phone <small>(optional)</small></span><input type="tel" name="phone" maxlength="35" autocomplete="tel"></label>
+<label class="wide-field"><span id="details-label">Project details</span>
+<textarea required name="details" minlength="10" maxlength="2000" rows="5" placeholder="What do you need, who is it for and when?"></textarea></label>
+<label hidden>Leave this blank<input name="website" autocomplete="off" tabindex="-1"></label>
+<p class="privacy">Inesh Dev stores your details privately to review and respond to this enquiry. Please leave out sensitive information. You can <a href="mailto:${email}">request deletion by email</a>.</p>
+<div class="choices"><button type="submit" class="button" disabled>Send enquiry ${icon('arrow-up-right')}</button><button type="button" id="copybrief">Copy brief</button></div>
+<output role="status" tabindex="-1"></output>
+<noscript>Enable JavaScript to send this form, or use the direct contact links.</noscript>
+</form></section>`
 const benefits=[
  ['smartphone','Mobile-first design','Layouts for phones and desktops'],
  ['workflow','Custom workflows','Tools that fit your daily tasks'],
@@ -133,27 +162,39 @@ const servicePage=`<div class="directory">
 <section class="service-hero"><div class="wash" aria-hidden="true"></div>
 <div class="eyebrow">${symbol('tools')} Our services</div>
 <h1>What can we help you <em>make?</em></h1>
-<p>Explore development, marketing and media services. Select a service for details and what to include in your brief.</p></section>
+<p>Inesh Dev builds websites, software and automations and plans social media campaigns. Davin Studios handles photography, filming and editing.</p></section>
 <section class="perks breadth" aria-label="Service highlights">${benefits.map(([ic,title,desc],i)=>`<div data-show style="--lag:${i*75}ms"><span class="tileicon">${icon(ic)}</span><h2>${title}</h2><p>${desc}</p></div>`).join('')}</section>
 <section class="breadth directory-list" id="services">
 <div data-show><div class="eyebrow">${symbol('tiles')} What we do</div>
 <h2><em>Development</em> and creative services.</h2>
-<p>Choose a service to see what’s involved, from a custom app to a shoot with Davin Studios.</p></div>
+<p>Choose a service to see what’s included and what to share in your brief.</p></div>
 ${serviceSets.map(([name,ids])=>`<section class="service-group"><h3 data-show>${name}</h3>
-<div class="tiles">${ids.map((index,i)=>{const s=services[index];return `<a class="tile" data-show href="${s.url}" style="--lag:${i*70}ms"><span class="tileicon">${icon(s.icon)}</span><h4>${s.name}</h4><p>${s.short}</p><span class="read">View service ${icon('arrow-right')}</span></a>`}).join('')}</div></section>`).join('')}</section>
+<div class="tiles">${ids.map((index,i)=>{const s=services[index];return `<a class="tile" data-show href="${s.url}" style="--lag:${i*70}ms">${serviceTop(s,true)}<h4>${s.name}</h4><p>${s.desc}</p><span class="read">View service ${icon('arrow-right')}</span></a>`}).join('')}</div></section>`).join('')}</section>
 <section class="breadth workflow" id="approach"><div data-show><div class="eyebrow">${symbol('steps')} How we work</div><h2>From brief to <em>handover.</em></h2><p>See how a project takes shape and where your feedback comes in.</p></div>
 <ol class="timeline" data-show>${stages.map(([title,desc],i)=>`<li style="--order:${i}"><span>0${i+1}</span><h3>${title}</h3><p>${desc}</p></li>`).join('')}</ol>
 </section>
 <section class="wrap connect"><div data-show><div class="eyebrow">${symbol('talk')} Contact Inesh Dev</div><h2><em>What do you</em> have in mind?</h2>
 <div class="choices">${link('/contact/',icon('message-circle')+' Start a project','button')}${link('/about/','About Inesh Dev')}</div></div>${map}</section></div>`
 
+const careers=`<section class="intro wrap careers-hero">${sectionLabel('Careers at Inesh Dev')}
+<h1>Build software.<br>Tell stories <em>on film.</em></h1>
+<p>Explore the work behind Inesh Dev’s digital products and Davin Studios’ photography and film projects.</p>
+<div class="actions">${link('#openings','View openings','button')}${link('/contact/?topic=careers','Introduce yourself')}</div></section>
+<section class="dark block career-story"><div class="wrap" data-show>${sectionLabel('Our work')}
+<h2>How does a student find the right teacher? Which moment tells the story of an event?</h2>
+<p>These are the kinds of questions behind our work, from designing a class search in GuruLens to cutting a highlight film.</p>
+${link('/services/','Explore our services')}</div></section>
+<section class="wrap block openings" id="openings"><div data-show>${sectionLabel('Open roles')}<h2>No current openings.</h2>
+<p>There are no roles listed right now. If you’d like to introduce yourself, tell us what you do and describe one project you’re proud of. No CV or personal documents needed.</p>
+${link('/contact/?topic=careers','Express interest','button')}</div></section>`
 const pages=[
  ['/','home','Inesh Dev | Web Development, Software & Media in Sri Lanka','Explore web development, business and education systems, WhatsApp automation, photography, video and social media marketing from Inesh Dev in Sri Lanka.',hero+strip+grid()+'<div id="work">'+demo+'</div>'+gallery+processSection+cta],
  ['/about/','about','About Inesh Dev | Inesh Davin & Davin Studios','Meet Inesh Davin and learn how software, education projects and media production come together at Inesh Dev.',intro('About Inesh Dev','Software and storytelling, under one roof.','An independent technology and creative studio led by Inesh Davin in Sri Lanka.')+about+processSection+cta],
  ['/services/','services','Development & Media Services | Inesh Dev','Explore website development, business systems, education tools, WhatsApp automation, marketing and Davin Studios photography, video and editing.',servicePage],
  ['/products/','products','Products & Ventures | GuruLens and more by Inesh Dev','Try the GuruLens education demo and explore upcoming releases, including FrameAI Studio and DevDesk OS.',intro('Products &amp; Ventures','What we’re building.','Explore our education, creative and productivity projects, from early concepts to interactive previews.')+demo+catalogue+cta],
- ['/contact/','contact','Contact Inesh Dev | Discuss a Project','Contact Inesh Dev at info@ineshdev.us to discuss a software, website, education, marketing or media project.',contact],
- ...services.map(s=>[s.url,'services',s.name+' | Inesh Dev',s.desc,intro(link('/services/','Services'),s.name,s.desc,`<div class="actions">${link('/contact/?topic='+s.id,'Discuss this service','button')}${s.id==='education-systems'?link('/products/#gurulens','Try GuruLens'):link('/services/','All services')}</div>`)+`<section class="soft block"><div class="wrap split" data-show><div>${sectionLabel('Project scope')}<h2>What’s involved</h2><ul class="scope">${s.items.map(l=>`<li>${icon('check')}${l}</li>`).join('')}</ul></div><div><h3>Where to start</h3><p>${s.ask}</p>${link('/contact/?topic='+s.id,'Prepare a brief')}</div></div></section>`+processSection+cta]),
+ ['/contact/','contact','Contact Inesh Dev | Discuss a Project','Send an enquiry to Inesh Dev about websites, software, education, marketing or media production with Davin Studios.',contact],
+ ['/careers/','careers','Careers | Inesh Dev','See current openings at Inesh Dev, explore our software and media work, or send a short introduction.',careers],
+ ...services.map(s=>[s.url,'services',s.name+' | '+s.provider,s.detail,intro(serviceLabel(s),s.name,s.detail,`<div class="actions">${link('/contact/?topic='+s.id,'Discuss this service','button')}${s.id==='education-systems'?link('/products/#gurulens','Try GuruLens'):link('/services/','All services')}</div>`)+`<section class="soft block"><div class="wrap split" data-show><div>${sectionLabel('Project scope')}<h2>What’s involved</h2><ul class="scope">${s.items.map(l=>`<li>${icon('check')}${l}</li>`).join('')}</ul></div><div><h3>Where to start</h3><p>${s.ask}</p>${link('/contact/?topic='+s.id,'Prepare a brief')}</div></div></section>`+processSection+cta]),
  ['/404.html','','Page not found | Inesh Dev','This page could not be found.',intro('404','Page not found.','The address may have changed.',`<div class="actions">${link('/','Return home','button')}</div>`)]
 ]
 // Decide before first paint. The CSS intro finishes independently of scripts, images and fonts.
@@ -186,6 +227,7 @@ for (const [path,key,title,desc,body] of pages){
  const html=`<!doctype html>
 <html lang="en" id="top"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <title>${title.replaceAll('&','&amp;')}</title><meta name="description" content="${desc}">
 ${key?`<link rel="canonical" href="${url}">`:'<meta name="robots" content="noindex">'}
 <meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}/assets/social.png"><meta name="twitter:card" content="summary_large_image">
@@ -194,7 +236,7 @@ ${key==='home'?entry:''}<link rel="icon" href="/assets/favicon.png"><link rel="s
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Inesh Dev',url:base+'/',email,logo:base+'/assets/inesh-dev.webp'})}</script><script defer src="/app.js"></script>
 </head><body>${key==='home'?'<div class="boot-splash" aria-hidden="true"><div class="boot-inner"><img src="/assets/inesh-dev.webp" width="660" height="120" alt=""><span class="boot-track"><i></i></span></div></div>':''}${header(key)}<main id="main">${body}</main>${footer}</body></html>`
  if(key)mkdirSync('site'+path,{recursive:true})
- writeFileSync('site'+path+(key?'index.html':''),html)
+ writeFileSync('site'+path+(key?'index.html':''),html.replace(/[ \t]+$/gm,''))
 }
 writeFileSync('site/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(p=>p[1]).map(([path])=>'<url><loc>'+base+path+'</loc></url>').join('')}</urlset>`)
 writeFileSync('site/robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')

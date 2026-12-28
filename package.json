@@ -7,13 +7,14 @@
     "playwright-core": "^1.66.1",
     "sharp": "^0.35.6",
     "topojson-client": "^3.1.0",
-    "world-atlas": "^2.0.2"
+    "world-atlas": "^2.0.2",
+    "wrangler": "4.177.0"
   },
   "name": "inesh-dev",
   "private": true,
   "scripts": {
     "start": "node serve.mjs",
     "build": "node build.mjs",
-    "test": "node test.mjs && node motion.test.mjs"
+    "test": "node test.mjs && node motion.test.mjs && node inbox.test.mjs"
   }
 }

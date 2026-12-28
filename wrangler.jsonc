@@ -1,7 +1,15 @@
 {
   "compatibility_date": "2026-12-27",
+  "main": "worker.mjs",
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "ineshdev-enquiries",
+    "database_id": "13399890-99e2-4347-bb3e-03f4dc92256a"
+  }],
   "assets": {
     "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"],
     "not_found_handling": "404-page"
   },
   "name": "ineshdev"
