@@ -54,7 +54,15 @@ try{
  await page.goto(base+'/services')
  assert.equal(page.url(),base+'/services/')
  console.log(pages.length+' routes, '+links.size+' unique link targets, redirect, metadata and 404 checked')
+ await page.goto(base+'/products/')
+ for(const [id,status] of [['gurulens','Beta Version'],['frame','Coming Soon'],['devdesk','Coming Soon']]){
+   assert.ok((await loc('main #'+id).innerText()).includes(status),id+' missing '+status)
+   assert.ok((await loc('#panel-products .promo[href$="#'+id+'"]').textContent()).includes(status))
+ }
  await page.goto(base)
+ assert.ok(await loc('.strip img').evaluateAll(list=>list.every(el=>
+   getComputedStyle(el).filter==='none' && getComputedStyle(el.parentElement).filter==='none' && el.naturalWidth>0
+ )), 'Venture marks should show their original colours')
  assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
  await page.emulateMedia({reducedMotion:'no-preference'})
  await page.reload()

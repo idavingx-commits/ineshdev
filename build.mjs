@@ -11,9 +11,9 @@ const services=[
  ['social-media-marketing','Social Media Marketing','megaphone','Campaigns and content planning','Plan what to share, produce the visuals and shape each post for the people you want to reach.','Audience and channel planning','Campaign visuals and short videos','Publishing calendar and review','Tell us which channels you use, who you want to reach and what you want them to do.']
 ].map(([id,name,icon,short,desc,...rest])=>({id,name,icon,short,desc,items:rest.slice(0,3),ask:rest[3],url:'/services/'+id+'/'}))
 const ventures=[
- ['gurulens','GuruLens','Education platform','A Sri Lankan education project for discovering teachers, browsing classes and connecting with school communities.'],
- ['frame','FrameAI Studio','In development','A desktop video editor that brings AI-assisted tools into the editing timeline.'],
- ['devdesk','DevDesk OS','In development','A Windows workspace for notes, clipboard history, focus sessions and quick commands.'],
+ ['gurulens','GuruLens','Beta Version','A Sri Lankan education project for discovering teachers, browsing classes and connecting with school communities.'],
+ ['frame','FrameAI Studio','Coming Soon','A desktop video editor that brings AI-assisted tools into the editing timeline.'],
+ ['devdesk','DevDesk OS','Coming Soon','A Windows workspace for notes, clipboard history, focus sessions and quick commands.'],
  ['blackwire','Blackwire','Venture concept','An early-stage technology venture.'],
  ['helax','Helax AI','Creative AI','Inesh Dev supported coordination for PIXORA 1.0, an AI image competition involving Helax AI.'],
  ['unit-agro','Unith Agro','Venture concept','A project at the concept stage.']
@@ -35,12 +35,13 @@ function symbol(key='tiles'){
  return `<svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">${paths[key]}</svg>`
 }
 const productIcon=v=>`<img class="product-icon" width="36" height="36" src="/assets/${v.id}${v.id==='unit-agro'?'.svg':'.webp'}" alt="">`
-const sectionLabel=label=>`<div class="label">${label==='Featured product'?productIcon(ventures[0]):symbol(label==='What we do'?'tools':label==='How we work'?'steps':label==='Contact'?'talk':'tiles')}${label}</div>`
+const release=v=>`<span class="release ${v.id}">${v.kind}</span>`
+const sectionLabel=label=>`<div class="label">${label==='Featured product'?productIcon(ventures[0]):symbol(label==='What we do'?'tools':label==='How we work'?'steps':label==='Contact'?'talk':'tiles')}${label}${label==='Featured product'?release(ventures[0]):''}</div>`
 function mark(v) {
  return `<span class="mark ${v.id}">${productIcon(v)}<span>${v.name}</span></span>`
 }
 const strip=`<section class="strip wrap logo-only" data-show><h2>${symbol()}Our Products &amp; Ventures</h2><div>${[5,3,1,2,4,0].map(i=>`<a href="${ventures[i].url}" aria-label="${ventures[i].name}">${productIcon(ventures[i])}</a>`).join('')}</div></section>`
-const promo=v=>`<a class="promo" href="${v.url}"><div class="art ${v.id}">${v.id==='gurulens'?'<img src="/assets/learning-together.svg" alt="">':mark(v)}</div><strong><span class="caption ${v.id}">${productIcon(v)}${v.name}</span> ${icon('arrow-up-right')}</strong><small>${v.kind}</small></a>`
+const promo=v=>`<a class="promo" href="${v.url}"><div class="art ${v.id}">${v.id==='gurulens'?'<img src="/assets/learning-together.svg" alt="">':mark(v)}</div><strong><span class="caption ${v.id}">${productIcon(v)}${v.name}</span>${icon('arrow-up-right')}</strong>${release(v)}</a>`
 const serviceGroups=()=>['Development','Media & marketing'].map((label,i)=>`<div class="group"><span>${label}</span>${services.slice(i*4,i*4+4).map(s=>`<a href="${s.url}">${icon(s.icon)}<span>${s.name}<small>${s.short}</small></span></a>`).join('')}</div>`).join('')
 const panels={
  services:`<div class="columns">${serviceGroups()}<div class="group feature"><span>Featured product</span>${promo(ventures[0])}</div></div>`,
@@ -61,8 +62,9 @@ function header(current){
  <div id="mob-products" hidden><h2>Products &amp; Ventures</h2>${link('/products/','View all')}${ventures.map(v=>`<a class="mobitem" href="${v.url}">${mark(v)}${arrow}</a>`).join('')}</div></div>
  <div class="mobfoot">${link('/contact/','Let’s talk','button')}<small>Sri Lanka · ${email}</small></div></dialog>`
 }
-const map=`<div class="map" aria-hidden="true"><img fetchpriority="high" width="880" height="390" src="/assets/land.webp" alt=""><svg viewBox="0 0 880 390" aria-hidden="true">
-${[[136,139,372,-32],[255,132,426,31],[440,107,544,35],[577,172,607,143],[787,144,710,81],[697,232,673,199],[817,319,767,185]].map(([x,y,a,b],i)=>`<g style="--delay:${i*140}ms"><path d="M640 217 Q${a} ${b} ${x} ${y}" pathLength="100"/><path class="beam" d="M640 217 Q${a} ${b} ${x} ${y}" pathLength="100"/><circle cx="${x}" cy="${y}" r="3"/></g>`).join('')}
+const hub=[640,217]
+const map=`<div class="map" style="--hub-x:${hub[0]/880*100}%;--hub-y:${hub[1]/390*100}%" aria-hidden="true"><img fetchpriority="high" width="880" height="390" src="/assets/land.webp" alt=""><svg viewBox="0 0 880 390" aria-hidden="true">
+${[[136,139,372,-32],[255,132,426,31],[440,107,544,35],[577,172,607,143],[787,144,710,81],[697,232,673,199],[817,319,767,185]].map(([x,y,a,b],i)=>`<g style="--delay:${i*140}ms"><path d="M${hub.join(' ')} Q${a} ${b} ${x} ${y}" pathLength="100"/><path class="beam" d="M${hub.join(' ')} Q${a} ${b} ${x} ${y}" pathLength="100"/><circle cx="${x}" cy="${y}" r="3"/></g>`).join('')}
 </svg><span class="origin"><i></i>Sri Lanka</span></div>`
 const hero=`<section class="hero"><div class="place"><img class="lion" src="/assets/lion.svg" width="27" height="20" alt=""> Independent studio in Sri Lanka</div>
 <h1>We build <em>websites and apps.</em> <span>We tell stories through film.</span></h1>
@@ -98,8 +100,8 @@ const processSection=`<section class="wrap block" id="approach">${sectionLabel('
 <div class="steps">${[['Brief','Tell us who the work is for, what needs to change and when you need it.'],['Plan','We agree on a scope and a timeline, then sketch the screens or plan the shots.'],['Review','Try a working build or watch a first cut. Your feedback shapes the next version.'],['Handover','We check the details with you and prepare the site, software or final files for use.']].map(([title,desc],i)=>`<div style="--lag:${i*80}ms" data-show><span>0${i+1}</span><h3>${title}</h3><p>${desc}</p></div>`).join('')}</div></section>`
 const about=`<section class="founder block" aria-labelledby="founder-title"><div class="wrap founder-wrap" data-show><figure class="founder-portrait"><img src="/assets/inesh-davin-founder.webp" width="960" height="960" alt="Inesh Davin holding a Sony camera" loading="lazy"><figcaption><img src="/assets/inesh-dev.webp" width="660" height="120" alt="Inesh Dev"></figcaption></figure><div class="founder-copy"><div class="founder-tag"><span></span> Meet the founder</div><h2 id="founder-title">Inesh Davin<span>Founder &amp; CEO</span></h2><p class="founder-lead">Building digital experiences. Telling stories through film.</p><p>Inesh Davin leads Inesh Dev, bringing together software development, design and creative production. His work spans websites, business and education systems, and visual storytelling through Davin Studios. He is also the founder and developer of GuruLens, an education-focused platform built to connect students and teachers.</p><a class="textlink" href="/products/#gurulens">Explore GuruLens <span aria-hidden="true">↗</span></a></div></div></section><section class="soft block"><div class="wrap story">${split('The studio','The work behind Inesh Dev.','Inesh Davin builds tools for everyday tasks, from finding a teacher to organising notes. Through Davin Studios, he also photographs events, shoots video and edits films.')}
 <article data-show><h3>Building for education</h3><p>GuruLens grew around a specific problem for families in Sri Lanka. When you’re looking for a teacher, a subject alone is rarely enough. You also need to know where the class is held and whether the format works for you.</p>${link('/products/#gurulens','Explore GuruLens')}</article>
-<article data-show><div><img class="davin" width="130" height="44" src="/assets/davin.webp" alt="Davin Studios"><h3>Behind the camera</h3></div><p>Davin Studios is the name behind the photography, videography and editing work. That interest in making films also carries into FrameAI Studio, a desktop video editor in development.</p>${link('/services/videography-coverage/','Explore video coverage')}</article></div></section>`
-const catalogue=`<section class="wrap block">${sectionLabel('Products &amp; ventures')}<h2>More from Inesh Dev.</h2><div class="catalogue">${ventures.slice(1).map(v=>`<article data-show id="${v.id}"><h3>${mark(v)}</h3><div><strong>${v.kind}</strong><p>${v.desc}</p></div>${link('/contact/?topic='+v.id,'Enquire')}</article>`).join('')}</div></section>`
+<article data-show><div><img class="davin" width="130" height="44" src="/assets/davin.webp" alt="Davin Studios"><h3>Behind the camera</h3></div><p>Davin Studios is the name behind the photography, videography and editing work. That interest in making films also carries into FrameAI Studio, a desktop video editor coming soon.</p>${link('/services/videography-coverage/','Explore video coverage')}</article></div></section>`
+const catalogue=`<section class="wrap block">${sectionLabel('Products &amp; ventures')}<h2>More from Inesh Dev.</h2><div class="catalogue">${ventures.slice(1).map(v=>`<article data-show id="${v.id}"><h3>${mark(v)}</h3><div>${v.kind==='Coming Soon'?release(v):`<strong>${v.kind}</strong>`}<p>${v.desc}</p></div>${link('/contact/?topic='+v.id,'Enquire')}</article>`).join('')}</div></section>`
 const cta=`<section class="soft block center"><div class="wrap" data-show><h2>What do you have in mind?</h2><p>A rough idea is enough. Tell us what you want to make and who it’s for.</p><div class="actions">${link('/contact/','Start a project','button')}${link('/about/','About Inesh Dev')}</div></div></section>`
 const footGroup=(name,entries)=>`<details open><summary>${name}${icon('chevron-down')}</summary>${entries.map(e=>`<a href="${e.url}">${e.name}</a>`).join('')}</details>`
 const footer=`<footer class="dark"><div class="wrap"><div class="footgrid"><div>${logo}<p>Software and media production<br>from Sri Lanka.</p><a href="mailto:${email}">${email}</a><div class="footcontacts"><a href="${callLink}">Call ${call}</a><a href="${whatsappLink}" target="_blank" rel="noopener noreferrer">WhatsApp ${whatsapp}</a></div></div>
@@ -149,11 +151,35 @@ const pages=[
  ['/','home','Inesh Dev | Web Development, Software & Media in Sri Lanka','Explore web development, business and education systems, WhatsApp automation, photography, video and social media marketing from Inesh Dev in Sri Lanka.',hero+strip+grid()+'<div id="work">'+demo+'</div>'+gallery+processSection+cta],
  ['/about/','about','About Inesh Dev | Inesh Davin & Davin Studios','Meet Inesh Davin and learn how software, education projects and media production come together at Inesh Dev.',intro('About Inesh Dev','Software and storytelling, under one roof.','An independent technology and creative studio led by Inesh Davin in Sri Lanka.')+about+processSection+cta],
  ['/services/','services','Development & Media Services | Inesh Dev','Explore website development, business systems, education tools, WhatsApp automation, marketing and Davin Studios photography, video and editing.',servicePage],
- ['/products/','products','Products & Ventures | GuruLens and more by Inesh Dev','Try the GuruLens education demo and explore projects in development, including FrameAI Studio and DevDesk OS.',intro('Products &amp; Ventures','What we’re building.','Explore our education, creative and productivity projects, from early concepts to interactive previews.')+demo+catalogue+cta],
+ ['/products/','products','Products & Ventures | GuruLens and more by Inesh Dev','Try the GuruLens education demo and explore upcoming releases, including FrameAI Studio and DevDesk OS.',intro('Products &amp; Ventures','What we’re building.','Explore our education, creative and productivity projects, from early concepts to interactive previews.')+demo+catalogue+cta],
  ['/contact/','contact','Contact Inesh Dev | Discuss a Project','Contact Inesh Dev at info@ineshdev.us to discuss a software, website, education, marketing or media project.',contact],
  ...services.map(s=>[s.url,'services',s.name+' | Inesh Dev',s.desc,intro(link('/services/','Services'),s.name,s.desc,`<div class="actions">${link('/contact/?topic='+s.id,'Discuss this service','button')}${s.id==='education-systems'?link('/products/#gurulens','Try GuruLens'):link('/services/','All services')}</div>`)+`<section class="soft block"><div class="wrap split" data-show><div>${sectionLabel('Project scope')}<h2>What’s involved</h2><ul class="scope">${s.items.map(l=>`<li>${icon('check')}${l}</li>`).join('')}</ul></div><div><h3>Where to start</h3><p>${s.ask}</p>${link('/contact/?topic='+s.id,'Prepare a brief')}</div></div></section>`+processSection+cta]),
  ['/404.html','','Page not found | Inesh Dev','This page could not be found.',intro('404','Page not found.','The address may have changed.',`<div class="actions">${link('/','Return home','button')}</div>`)]
 ]
+// Decide before first paint. The CSS intro finishes independently of scripts, images and fonts.
+const entry=`<script>
+{
+  const nav=performance.getEntriesByType('navigation')[0]?.type
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  const internal=document.referrer.startsWith(location.origin+'/')
+  if(!motion.matches && !location.hash && (nav==='reload'||(!internal && nav!=='back_forward'))){
+    const root=document.documentElement
+    const events=new AbortController()
+    function finish(){
+      root.classList.remove('entering')
+      events.abort()
+    }
+    for(const event of ['pointerdown','keydown','scroll','pagehide']){
+      addEventListener(event,finish,{passive:true,signal:events.signal})
+    }
+    motion.addEventListener('change',finish,{signal:events.signal})
+    document.addEventListener('animationend',event=>{
+      if(event.animationName==='headline-glint')finish()
+    },{signal:events.signal})
+    root.classList.add('entering')
+  }
+}
+</script>`
 const base='https://ineshdev.us'
 for (const [path,key,title,desc,body] of pages){
  const url=base+path
@@ -164,7 +190,7 @@ for (const [path,key,title,desc,body] of pages){
 ${key?`<link rel="canonical" href="${url}">`:'<meta name="robots" content="noindex">'}
 <meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}/assets/social.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css">
+${key==='home'?entry:''}<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Inesh Dev',url:base+'/',email,logo:base+'/assets/inesh-dev.webp'})}</script><script defer src="/app.js"></script>
 </head><body>${key==='home'?'<div class="boot-splash" aria-hidden="true"><div class="boot-inner"><img src="/assets/inesh-dev.webp" width="660" height="120" alt=""><span class="boot-track"><i></i></span></div></div>':''}${header(key)}<main id="main">${body}</main>${footer}</body></html>`
  if(key)mkdirSync('site'+path,{recursive:true})

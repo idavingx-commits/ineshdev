@@ -14,6 +14,6 @@
   "scripts": {
     "start": "node serve.mjs",
     "build": "node build.mjs",
-    "test": "node test.mjs"
+    "test": "node test.mjs && node motion.test.mjs"
   }
 }
